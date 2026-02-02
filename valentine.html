@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffdce5;
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* floating hearts */
+.heart {
+  position:fixed;
+  bottom:-20px;
+  width:18px;
+  height:18px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  animation:floatUp linear infinite;
+  z-index:1;
+}
+
+.heart::before,
+.heart::after {
+  content:"";
+  width:18px;
+  height:18px;
+  background:#ff4d6d;
+  border-radius:50%;
+  position:absolute;
+}
+
+.heart::before { top:-9px; left:0; }
+.heart::after { left:-9px; top:0; }
+
+@keyframes floatUp {
+  from { transform:translateY(0) rotate(45deg); opacity:1; }
+  to { transform:translateY(-900px) rotate(45deg); opacity:0; }
+}
+
+.container,.success {
+  text-align:center;
+  z-index:5;
+}
+
+h1 {
+  font-size:46px;
+  color:#b1002e;
+}
+
+h2 {
+  font-size:24px;
+  color:#b1002e;
+  line-height:1.6;
+}
+
+.buttons {
+  margin-top:35px;
+  display:flex;
+  gap:20px;
+  justify-content:center;
+}
+
+button {
+  padding:18px 45px;
+  border-radius:40px;
+  border:none;
+  font-size:22px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+#yes {
+  background:#ff004c;
+  color:white;
+  box-shadow:0 6px 15px rgba(0,0,0,.25);
+}
+
+#no {
+  background:white;
+  color:#ff004c;
+  border:3px solid #ff004c;
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+
+.quote {
+  margin-top:35px;
+  font-size:18px;
+  color:#b1002e;
+  font-style:italic;
+}
+
+/* fire pop */
+.pop {
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#ff004c;
+  border-radius:50%;
+  animation:explode .8s forwards;
+}
+
+@keyframes explode {
+ to { transform:scale(8); opacity:0; }
+}
+
+/* fireworks */
+.firework {
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:boom 1s forwards;
+}
+
+@keyframes boom {
+  to { transform:scale(25); opacity:0; }
+}
+
+/* success */
+.success {
+  display:none;
+}
+
+.success img {
+  width:350px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.25);
+  margin-top:20px;
+}
+
+/* gif */
+#sadGif {
+  position:fixed;
+  width:130px;
+  display:none;
+  pointer-events:none;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<h1>💖 Kripa 💖</h1>
+
+<h2>
+I was going to keep it simple but my heart wouldn't let me.<br><br>
+You make ordinary days feel very special, and every moment feel better with you.<br><br>
+So here I am, a little nervous but very sure…<br><br>
+<strong>WILL YOU BE MY VALENTINE? 💕</strong>
+</h2>
+
+<div class="buttons">
+  <button id="yes">Yes 💕</button>
+  <button id="no">No 🙄</button>
+</div>
+
+<div class="quote">
+"Some people make your heart smile without even trying 💘"
+</div>
+
+</div>
+
+<div class="success" id="success">
+<h1>🎆 SHE SAID YES 💖</h1>
+<h2>My heart is officially yours 🥹</h2>
+<img src="image7.gif">
+</div>
+
+<img id="sadGif">
+
+<script>
+let escaped=false;
+const noBtn=document.getElementById("no");
+const yesBtn=document.getElementById("yes");
+const sadGif=document.getElementById("sadGif");
+const main=document.getElementById("main");
+const success=document.getElementById("success");
+
+const phrases=[
+"Really? 😳","Try again! 🥺","Pleaseee 😭",
+"Come on 💔","Are you sure? 😢","Say yes already 💕"
+];
+
+const gifs=["image2.gif","image3.gif","image4.gif","image5.gif","image6.gif"];
+
+let i=0,g=0;
+
+function moveNo(){
+ if(!escaped){
+   noBtn.style.position="fixed";
+   escaped=true;
+ }
+ const x=Math.random()*(window.innerWidth-noBtn.offsetWidth);
+ const y=Math.random()*(window.innerHeight-noBtn.offsetHeight);
+
+ noBtn.style.left=x+"px";
+ noBtn.style.top=y+"px";
+ noBtn.innerText=phrases[i++%phrases.length];
+
+ sadGif.src=gifs[g++%gifs.length];
+ sadGif.style.display="block";
+ sadGif.style.left=x+"px";
+ sadGif.style.top=(y-140)+"px";
+}
+
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("click",moveNo);
+
+// fireworks function
+function firework(x,y){
+ for(let i=0;i<12;i++){
+   const f=document.createElement("div");
+   f.className="firework";
+   f.style.left=x+"px";
+   f.style.top=y+"px";
+   f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+   document.body.appendChild(f);
+   setTimeout(()=>f.remove(),1000);
+ }
+}
+
+// YES click
+yesBtn.onclick=e=>{
+ for(let i=0;i<6;i++){
+   const p=document.createElement("div");
+   p.className="pop";
+   p.style.left=e.clientX+"px";
+   p.style.top=e.clientY+"px";
+   document.body.appendChild(p);
+   setTimeout(()=>p.remove(),800);
+ }
+
+ setTimeout(()=>{
+   main.style.display="none";
+   sadGif.style.display="none";
+   success.style.display="block";
+
+   setInterval(()=>{
+     firework(
+       Math.random()*window.innerWidth,
+       Math.random()*window.innerHeight
+     );
+   },400);
+
+ },900);
+};
+
+// hearts generator
+setInterval(()=>{
+ const h=document.createElement("div");
+ h.className="heart";
+ h.style.left=Math.random()*window.innerWidth+"px";
+ h.style.animationDuration=(Math.random()*3+4)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},300);
+</script>
+
+</body>
+</html>
